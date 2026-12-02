@@ -1,0 +1,24 @@
+# Staging-style stack: PostgreSQL + RECOVER AI. Put a TLS-terminating reverse proxy in front for any shared use.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: recover
+      POSTGRES_USER: recover
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U recover"], interval: 5s, retries: 20 }
+  app:
+    build: .
+    depends_on: { db: { condition: service_healthy } }
+    environment:
+      RECOVER_ENV: staging
+      RECOVER_DATABASE_URL: postgresql+psycopg://recover:${POSTGRES_PASSWORD}@db:5432/recover
+      RECOVER_FIELD_KEY: ${RECOVER_FIELD_KEY:?set RECOVER_FIELD_KEY}
+      RECOVER_DEMO_MODE: ${RECOVER_DEMO_MODE:-1}
+      RECOVER_COOKIE_SECURE: ${RECOVER_COOKIE_SECURE:-0}
+    ports: ["8000:8000"]
+    volumes: [appdata:/data]
+volumes:
+  pgdata: {}
+  appdata: {}

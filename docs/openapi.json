@@ -1,0 +1,6307 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "RECOVER AI API",
+  "description": "Surgical Recovery Intelligence Platform. SYNTHETIC DEMONSTRATION BUILD \u2014 not a medical device, not validated clinical decision support. All permissions are enforced server-side.",
+  "version": "1.0.0-mvp"
+ },
+ "paths": {
+  "/api/auth/login": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Login",
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LoginIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Logout",
+    "operationId": "logout_api_auth_logout_post",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Me",
+    "operationId": "me_api_auth_me_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/password/change": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Change Password",
+    "operationId": "change_password_api_auth_password_change_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChangePwIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/password/reset-request": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Reset Request",
+    "description": "Always returns the same response (no account enumeration). In demo mode the reset\nlink is written to the demo outbox instead of being emailed.",
+    "operationId": "reset_request_api_auth_password_reset_request_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResetRequestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/password/reset": {
+   "post": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Reset Password",
+    "operationId": "reset_password_api_auth_password_reset_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResetIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/demo-accounts": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Demo Accounts",
+    "description": "Lists the fictional demo accounts (only when RECOVER_DEMO_MODE is on).",
+    "operationId": "demo_accounts_api_auth_demo_accounts_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/auth/demo-outbox": {
+   "get": {
+    "tags": [
+     "auth"
+    ],
+    "summary": "Demo Outbox",
+    "operationId": "demo_outbox_api_auth_demo_outbox_get",
+    "parameters": [
+     {
+      "name": "username",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Username"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/worklist": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Worklist",
+    "operationId": "worklist_api_worklist_get",
+    "parameters": [
+     {
+      "name": "include_closed",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": false,
+       "title": "Include Closed"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/tasks": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Tasks",
+    "operationId": "tasks_api_tasks_get",
+    "parameters": [
+     {
+      "name": "scope",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "mine",
+        "role",
+        "all"
+       ],
+       "type": "string",
+       "default": "role",
+       "title": "Scope"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "enum": [
+        "open",
+        "done",
+        "all"
+       ],
+       "type": "string",
+       "default": "open",
+       "title": "Status"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/tasks/{tid}/acknowledge": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Ack Task",
+    "operationId": "ack_task_api_tasks__tid__acknowledge_post",
+    "parameters": [
+     {
+      "name": "tid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Tid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/tasks/{tid}/complete": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Complete Task",
+    "operationId": "complete_task_api_tasks__tid__complete_post",
+    "parameters": [
+     {
+      "name": "tid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Tid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TaskUpdateIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/record": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Record",
+    "operationId": "record_api_encounters__eid__record_get",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/patients/{pid}/current-encounter": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Current Enc",
+    "operationId": "current_enc_api_patients__pid__current_encounter_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/summary": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Summary",
+    "operationId": "summary_api_encounters__eid__summary_get",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/observations": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Add Observation",
+    "operationId": "add_observation_api_encounters__eid__observations_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ObservationIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/observations/{oid}/amend": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Amend Observation",
+    "operationId": "amend_observation_api_observations__oid__amend_post",
+    "parameters": [
+     {
+      "name": "oid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Oid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AmendIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/notes": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Add Note",
+    "operationId": "add_note_api_encounters__eid__notes_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NoteIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/notes/{nid}/sign": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Sign Note",
+    "operationId": "sign_note_api_notes__nid__sign_post",
+    "parameters": [
+     {
+      "name": "nid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Nid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/notes/{nid}/countersign": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Countersign",
+    "operationId": "countersign_api_notes__nid__countersign_post",
+    "parameters": [
+     {
+      "name": "nid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Nid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/escalate": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Escalate",
+    "operationId": "escalate_api_encounters__eid__escalate_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EscalateIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/handovers/draft": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Handover Draft",
+    "operationId": "handover_draft_api_encounters__eid__handovers_draft_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     },
+     {
+      "name": "handover_type",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "SHIFT",
+       "title": "Handover Type"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/handovers": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Create Handover",
+    "operationId": "create_handover_api_encounters__eid__handovers_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/HandoverIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/handovers/{hid}/receive": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Receive Handover",
+    "operationId": "receive_handover_api_handovers__hid__receive_post",
+    "parameters": [
+     {
+      "name": "hid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Hid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/transfer": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Transfer",
+    "operationId": "transfer_api_encounters__eid__transfer_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TransferIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/wards": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Wards",
+    "operationId": "wards_api_wards_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/milestones": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Milestone",
+    "operationId": "milestone_api_encounters__eid__milestones_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MilestoneIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/investigations": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Add Inv",
+    "operationId": "add_inv_api_encounters__eid__investigations_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvestigationIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/investigations/{iid}": {
+   "patch": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Upd Inv",
+    "operationId": "upd_inv_api_investigations__iid__patch",
+    "parameters": [
+     {
+      "name": "iid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Iid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InvestigationUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/outcomes": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Add Outcome",
+    "operationId": "add_outcome_api_encounters__eid__outcomes_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OutcomeIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/careplan": {
+   "put": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Careplan",
+    "operationId": "careplan_api_encounters__eid__careplan_put",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CarePlanIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/discharge": {
+   "put": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Prepare Discharge",
+    "operationId": "prepare_discharge_api_encounters__eid__discharge_put",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DischargePrepIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/encounters/{eid}/discharge/approve": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Approve Discharge",
+    "operationId": "approve_discharge_api_encounters__eid__discharge_approve_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DischargeApproveIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/patients/{pid}/break-glass": {
+   "post": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Break Glass",
+    "operationId": "break_glass_api_patients__pid__break_glass_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BreakGlassIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/patients/search": {
+   "get": {
+    "tags": [
+     "clinical"
+    ],
+    "summary": "Search",
+    "description": "Exact-match lookup by hospital ID for break-glass. Returns no clinical data.",
+    "operationId": "search_api_patients_search_get",
+    "parameters": [
+     {
+      "name": "mrn",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "minLength": 3,
+       "title": "Mrn"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/recovery": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Recovery",
+    "operationId": "my_recovery_api_me_recovery_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/checkin": {
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Checkin",
+    "operationId": "my_checkin_api_me_checkin_post",
+    "parameters": [
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "en",
+       "title": "Lang"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CheckinIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/language": {
+   "put": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Set Lang",
+    "operationId": "set_lang_api_me_language_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LangIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/consents": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Consents",
+    "operationId": "my_consents_api_me_consents_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Give",
+    "operationId": "my_give_api_me_consents_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConsentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/consents/{cid}/withdraw": {
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Withdraw",
+    "operationId": "my_withdraw_api_me_consents__cid__withdraw_post",
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Cid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WithdrawIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/privacy-notice": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Privacy Notice",
+    "operationId": "privacy_notice_api_me_privacy_notice_get",
+    "parameters": [
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "en",
+       "title": "Lang"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/caregivers": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Caregivers",
+    "operationId": "my_caregivers_api_me_caregivers_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Grant Caregiver",
+    "operationId": "grant_caregiver_api_me_caregivers_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CaregiverGrantIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/caregivers/{lid}/revoke": {
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Revoke Caregiver",
+    "operationId": "revoke_caregiver_api_me_caregivers__lid__revoke_post",
+    "parameters": [
+     {
+      "name": "lid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Lid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/rights-requests": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Rights",
+    "operationId": "my_rights_api_me_rights_requests_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "New Rights",
+    "operationId": "new_rights_api_me_rights_requests_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RightsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/data-export": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Export",
+    "description": "Right of access: a machine-readable summary of the personal data RECOVER AI holds about the patient.",
+    "operationId": "my_export_api_me_data_export_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/abdm/consent-requests": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "My Abdm Requests",
+    "operationId": "my_abdm_requests_api_me_abdm_consent_requests_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/me/abdm/consent-requests/{rid}/decide": {
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Decide",
+    "operationId": "decide_api_me_abdm_consent_requests__rid__decide_post",
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Rid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecideIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/caregiver/patients": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Cg Patients",
+    "operationId": "cg_patients_api_caregiver_patients_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/caregiver/patients/{pid}/recovery": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Cg Recovery",
+    "operationId": "cg_recovery_api_caregiver_patients__pid__recovery_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/caregiver/patients/{pid}/checkin": {
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Cg Checkin",
+    "operationId": "cg_checkin_api_caregiver_patients__pid__checkin_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     },
+     {
+      "name": "lang",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "en",
+       "title": "Lang"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CheckinIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/caregiver/patients/{pid}/consents": {
+   "get": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Cg Consents",
+    "operationId": "cg_consents_api_caregiver_patients__pid__consents_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Cg Give",
+    "operationId": "cg_give_api_caregiver_patients__pid__consents_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConsentIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/caregiver/patients/{pid}/consents/{cid}/withdraw": {
+   "post": {
+    "tags": [
+     "patient & caregiver"
+    ],
+    "summary": "Cg Withdraw",
+    "operationId": "cg_withdraw_api_caregiver_patients__pid__consents__cid__withdraw_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     },
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Cid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WithdrawIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/organisation": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Org",
+    "operationId": "org_api_admin_organisation_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Update Org",
+    "operationId": "update_org_api_admin_organisation_put",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrgUpdate"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/departments": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Add Department",
+    "operationId": "add_department_api_admin_departments_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DepartmentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/wards": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Add Ward",
+    "operationId": "add_ward_api_admin_wards_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WardIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Users",
+    "operationId": "users_api_admin_users_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tenant Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Create User",
+    "operationId": "create_user_api_admin_users_post",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/UserIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users/{uid}/deactivate": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Deactivate",
+    "operationId": "deactivate_api_admin_users__uid__deactivate_post",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users/{uid}/reactivate": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Reactivate",
+    "operationId": "reactivate_api_admin_users__uid__reactivate_post",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users/{uid}/reset-password": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Admin Reset",
+    "operationId": "admin_reset_api_admin_users__uid__reset_password_post",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/users/{uid}/wards": {
+   "put": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Set Wards",
+    "operationId": "set_wards_api_admin_users__uid__wards_put",
+    "parameters": [
+     {
+      "name": "uid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Uid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/WardsIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/permission-matrix": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Matrix",
+    "operationId": "matrix_api_admin_permission_matrix_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/guardian-verifications": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Guardian List",
+    "operationId": "guardian_list_api_admin_guardian_verifications_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/guardian-verifications/{lid}/verify": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Guardian Verify",
+    "operationId": "guardian_verify_api_admin_guardian_verifications__lid__verify_post",
+    "parameters": [
+     {
+      "name": "lid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Lid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VerifyIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/rights-requests": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Rights",
+    "operationId": "rights_api_admin_rights_requests_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/rights-requests/{rid}": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Handle Rights",
+    "operationId": "handle_rights_api_admin_rights_requests__rid__post",
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Rid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RightsUpdate"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/breaches": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Breaches",
+    "operationId": "breaches_api_admin_breaches_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "New Breach",
+    "operationId": "new_breach_api_admin_breaches_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BreachIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/breaches/{bid}/step": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Breach Step",
+    "operationId": "breach_step_api_admin_breaches__bid__step_post",
+    "parameters": [
+     {
+      "name": "bid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Bid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BreachStep"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/break-glass": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Bg List",
+    "operationId": "bg_list_api_admin_break_glass_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/break-glass/{gid}/review": {
+   "post": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Bg Review",
+    "operationId": "bg_review_api_admin_break_glass__gid__review_post",
+    "parameters": [
+     {
+      "name": "gid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Gid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BgReview"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/audit": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Audit List",
+    "operationId": "audit_list_api_admin_audit_get",
+    "parameters": [
+     {
+      "name": "action",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Action"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 1000,
+       "default": 200,
+       "title": "Limit"
+      }
+     },
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tenant Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/audit/verify": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Audit Verify",
+    "operationId": "audit_verify_api_admin_audit_verify_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/admin/analytics/operational": {
+   "get": {
+    "tags": [
+     "hospital administration"
+    ],
+    "summary": "Ops",
+    "operationId": "ops_api_admin_analytics_operational_get",
+    "parameters": [
+     {
+      "name": "department_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Department Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/governance/rulesets": {
+   "get": {
+    "tags": [
+     "clinical governance"
+    ],
+    "summary": "List Rulesets",
+    "operationId": "list_rulesets_api_governance_rulesets_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "clinical governance"
+    ],
+    "summary": "Propose Ruleset",
+    "operationId": "propose_ruleset_api_governance_rulesets_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RuleSetProposal"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/governance/pathways": {
+   "get": {
+    "tags": [
+     "clinical governance"
+    ],
+    "summary": "List Pathways",
+    "operationId": "list_pathways_api_governance_pathways_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "clinical governance"
+    ],
+    "summary": "Propose Pathway",
+    "operationId": "propose_pathway_api_governance_pathways_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PathwayProposal"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/governance/rulesets/{rid}/decision": {
+   "post": {
+    "tags": [
+     "clinical governance"
+    ],
+    "summary": "Decide Ruleset",
+    "operationId": "decide_ruleset_api_governance_rulesets__rid__decision_post",
+    "parameters": [
+     {
+      "name": "rid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Rid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApproveIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/governance/pathways/{pid}/decision": {
+   "post": {
+    "tags": [
+     "clinical governance"
+    ],
+    "summary": "Decide Pathway",
+    "operationId": "decide_pathway_api_governance_pathways__pid__decision_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApproveIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/quality/metrics": {
+   "get": {
+    "tags": [
+     "quality & research"
+    ],
+    "summary": "Metrics",
+    "operationId": "metrics_api_quality_metrics_get",
+    "parameters": [
+     {
+      "name": "specialty",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Specialty"
+      }
+     },
+     {
+      "name": "pathway",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Pathway"
+      }
+     },
+     {
+      "name": "age_group",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "0\u201317",
+          "18\u201364",
+          "65+"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Age Group"
+      }
+     },
+     {
+      "name": "care_setting",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Care Setting"
+      }
+     },
+     {
+      "name": "date_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date-time"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date From"
+      }
+     },
+     {
+      "name": "date_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date-time"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date To"
+      }
+     },
+     {
+      "name": "pod_max",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Pod Max"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/quality/export.csv": {
+   "get": {
+    "tags": [
+     "quality & research"
+    ],
+    "summary": "Export",
+    "operationId": "export_api_quality_export_csv_get",
+    "parameters": [
+     {
+      "name": "specialty",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Specialty"
+      }
+     },
+     {
+      "name": "pathway",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Pathway"
+      }
+     },
+     {
+      "name": "age_group",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "enum": [
+          "0\u201317",
+          "18\u201364",
+          "65+"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Age Group"
+      }
+     },
+     {
+      "name": "care_setting",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Care Setting"
+      }
+     },
+     {
+      "name": "date_from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date-time"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date From"
+      }
+     },
+     {
+      "name": "date_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "format": "date-time"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date To"
+      }
+     },
+     {
+      "name": "pod_max",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Pod Max"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/sysadmin/tenants": {
+   "get": {
+    "tags": [
+     "platform administration"
+    ],
+    "summary": "Tenants",
+    "operationId": "tenants_api_sysadmin_tenants_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "platform administration"
+    ],
+    "summary": "Create Tenant",
+    "operationId": "create_tenant_api_sysadmin_tenants_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TenantIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/status": {
+   "get": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Status",
+    "operationId": "status_api_integrations_status_get",
+    "parameters": [
+     {
+      "name": "tenant_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tenant Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/abdm/patients/{pid}/abha/request-otp": {
+   "post": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Abha Otp",
+    "operationId": "abha_otp_api_integrations_abdm_patients__pid__abha_request_otp_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AbhaStart"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/abdm/patients/{pid}/abha/verify": {
+   "post": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Abha Verify",
+    "operationId": "abha_verify_api_integrations_abdm_patients__pid__abha_verify_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AbhaVerify"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/abdm/encounters/{eid}/link-care-context": {
+   "post": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Link Cc",
+    "operationId": "link_cc_api_integrations_abdm_encounters__eid__link_care_context_post",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/abdm/patients/{pid}/consent-requests": {
+   "post": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Consent Request",
+    "operationId": "consent_request_api_integrations_abdm_patients__pid__consent_requests_post",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConsentReqIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Consent Requests",
+    "operationId": "consent_requests_api_integrations_abdm_patients__pid__consent_requests_get",
+    "parameters": [
+     {
+      "name": "pid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Pid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/abdm/consent-requests/{cid}/transfer": {
+   "post": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Transfer",
+    "operationId": "transfer_api_integrations_abdm_consent_requests__cid__transfer_post",
+    "parameters": [
+     {
+      "name": "cid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Cid"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/fhir/encounters/{eid}": {
+   "get": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Fhir Export",
+    "operationId": "fhir_export_api_integrations_fhir_encounters__eid__get",
+    "parameters": [
+     {
+      "name": "eid",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Eid"
+      }
+     },
+     {
+      "name": "profile",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "default": "generic",
+       "title": "Profile"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/integrations/hmis/import": {
+   "post": {
+    "tags": [
+     "interoperability"
+    ],
+    "summary": "Hmis Import",
+    "operationId": "hmis_import_api_integrations_hmis_import_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ImportIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "tags": [
+     "ops"
+    ],
+    "summary": "Health",
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AbhaStart": {
+    "properties": {
+     "abha_address": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 6,
+      "title": "Abha Address"
+     }
+    },
+    "type": "object",
+    "required": [
+     "abha_address"
+    ],
+    "title": "AbhaStart"
+   },
+   "AbhaVerify": {
+    "properties": {
+     "txn_id": {
+      "type": "string",
+      "title": "Txn Id"
+     },
+     "otp": {
+      "type": "string",
+      "maxLength": 8,
+      "minLength": 4,
+      "title": "Otp"
+     }
+    },
+    "type": "object",
+    "required": [
+     "txn_id",
+     "otp"
+    ],
+    "title": "AbhaVerify"
+   },
+   "AmendIn": {
+    "properties": {
+     "hr": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 260.0,
+        "minimum": 20.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hr"
+     },
+     "sbp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 280.0,
+        "minimum": 30.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sbp"
+     },
+     "dbp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 200.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dbp"
+     },
+     "spo2": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 40.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spo2"
+     },
+     "rr": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 80.0,
+        "minimum": 2.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rr"
+     },
+     "temp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 43.5,
+        "minimum": 30.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Temp"
+     },
+     "o2_therapy": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "O2 Therapy"
+     },
+     "pain_score": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Score"
+     },
+     "pain_tool": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "NRS",
+         "FLACC",
+         "FACES"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Tool"
+     },
+     "pain_interferes_mobility": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Interferes Mobility"
+     },
+     "ponv": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ponv"
+     },
+     "mobility_level": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mobility Level"
+     },
+     "oral_intake": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Oral Intake"
+     },
+     "sleep_quality": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sleep Quality"
+     },
+     "wound_status": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "clean",
+         "ooze",
+         "discharge",
+         "bleeding",
+         "not_assessed"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Status"
+     },
+     "bleeding": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bleeding"
+     },
+     "breathless": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Breathless"
+     },
+     "confusion": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confusion"
+     },
+     "fever_reported": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fever Reported"
+     },
+     "wound_pain_increasing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Pain Increasing"
+     },
+     "chest_pain": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chest Pain"
+     },
+     "calf_pain": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calf Pain"
+     },
+     "intake_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Intake Ml"
+     },
+     "urine_output_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Urine Output Ml"
+     },
+     "drain_output_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Drain Output Ml"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "milestones_achieved": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Milestones Achieved"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "minLength": 5,
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "required": [
+     "reason"
+    ],
+    "title": "AmendIn"
+   },
+   "ApproveIn": {
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "approve",
+       "reject"
+      ],
+      "title": "Decision"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 5,
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "decision",
+     "note"
+    ],
+    "title": "ApproveIn"
+   },
+   "BgReview": {
+    "properties": {
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "appropriate",
+       "inappropriate",
+       "needs_follow_up"
+      ],
+      "title": "Outcome"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "outcome",
+     "note"
+    ],
+    "title": "BgReview"
+   },
+   "BreachIn": {
+    "properties": {
+     "title": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 5,
+      "title": "Title"
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 10,
+      "title": "Description"
+     },
+     "discovered_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Discovered At"
+     },
+     "affected_estimate": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Affected Estimate"
+     }
+    },
+    "type": "object",
+    "required": [
+     "title",
+     "description",
+     "discovered_at"
+    ],
+    "title": "BreachIn"
+   },
+   "BreachStep": {
+    "properties": {
+     "step": {
+      "type": "string",
+      "enum": [
+       "assess",
+       "contain",
+       "intimate_board",
+       "notify_principals",
+       "board_report",
+       "close"
+      ],
+      "title": "Step"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 3,
+      "title": "Note"
+     },
+     "severity": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "critical"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Severity"
+     }
+    },
+    "type": "object",
+    "required": [
+     "step",
+     "note"
+    ],
+    "title": "BreachStep"
+   },
+   "BreakGlassIn": {
+    "properties": {
+     "justification": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 20,
+      "title": "Justification"
+     }
+    },
+    "type": "object",
+    "required": [
+     "justification"
+    ],
+    "title": "BreakGlassIn"
+   },
+   "CarePlanIn": {
+    "properties": {
+     "obs_interval_override_min": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 1440.0,
+        "minimum": 5.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Obs Interval Override Min"
+     },
+     "care_plan_notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 4000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Care Plan Notes"
+     }
+    },
+    "type": "object",
+    "title": "CarePlanIn"
+   },
+   "CaregiverGrantIn": {
+    "properties": {
+     "caregiver_username": {
+      "type": "string",
+      "title": "Caregiver Username"
+     },
+     "relationship_label": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 2,
+      "title": "Relationship Label"
+     },
+     "scopes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Scopes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "caregiver_username",
+     "relationship_label",
+     "scopes"
+    ],
+    "title": "CaregiverGrantIn"
+   },
+   "ChangePwIn": {
+    "properties": {
+     "current_password": {
+      "type": "string",
+      "title": "Current Password"
+     },
+     "new_password": {
+      "type": "string",
+      "title": "New Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "current_password",
+     "new_password"
+    ],
+    "title": "ChangePwIn"
+   },
+   "CheckinIn": {
+    "properties": {
+     "pain_score": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Score"
+     },
+     "pain_tool": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "NRS",
+         "FLACC",
+         "FACES"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Tool"
+     },
+     "ponv": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ponv"
+     },
+     "oral_intake": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Oral Intake"
+     },
+     "mobility_level": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mobility Level"
+     },
+     "sleep_quality": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sleep Quality"
+     },
+     "wound_status": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "clean",
+         "ooze",
+         "discharge",
+         "bleeding",
+         "not_assessed"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Status"
+     },
+     "temp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 43.0,
+        "minimum": 34.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Temp"
+     },
+     "fever_reported": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fever Reported"
+     },
+     "wound_pain_increasing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Pain Increasing"
+     },
+     "bleeding": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bleeding"
+     },
+     "breathless": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Breathless"
+     },
+     "confusion": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confusion"
+     },
+     "chest_pain": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chest Pain"
+     },
+     "calf_pain": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calf Pain"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     }
+    },
+    "type": "object",
+    "title": "CheckinIn"
+   },
+   "ConsentIn": {
+    "properties": {
+     "purpose_code": {
+      "type": "string",
+      "title": "Purpose Code"
+     },
+     "notice_version": {
+      "type": "string",
+      "title": "Notice Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "purpose_code",
+     "notice_version"
+    ],
+    "title": "ConsentIn"
+   },
+   "ConsentReqIn": {
+    "properties": {
+     "requester_name": {
+      "type": "string",
+      "maxLength": 160,
+      "title": "Requester Name",
+      "default": "Synthetic Referral Hospital (HIU, DEMO)"
+     },
+     "purpose": {
+      "type": "string",
+      "title": "Purpose",
+      "default": "CAREMGT"
+     },
+     "hi_types": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Hi Types",
+      "default": [
+       "DischargeSummary"
+      ]
+     },
+     "days_back": {
+      "type": "integer",
+      "maximum": 3650.0,
+      "minimum": 1.0,
+      "title": "Days Back",
+      "default": 90
+     }
+    },
+    "type": "object",
+    "title": "ConsentReqIn"
+   },
+   "ContactIn": {
+    "properties": {
+     "label": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 2,
+      "title": "Label"
+     },
+     "phone": {
+      "type": "string",
+      "maxLength": 30,
+      "minLength": 3,
+      "title": "Phone"
+     },
+     "hours": {
+      "type": "string",
+      "maxLength": 60,
+      "minLength": 2,
+      "title": "Hours"
+     },
+     "emergency": {
+      "type": "boolean",
+      "title": "Emergency",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "label",
+     "phone",
+     "hours"
+    ],
+    "title": "ContactIn"
+   },
+   "DecideIn": {
+    "properties": {
+     "decision": {
+      "type": "string",
+      "enum": [
+       "GRANTED",
+       "DENIED",
+       "REVOKED"
+      ],
+      "title": "Decision"
+     }
+    },
+    "type": "object",
+    "required": [
+     "decision"
+    ],
+    "title": "DecideIn"
+   },
+   "DepartmentIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Name"
+     },
+     "specialty": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 2,
+      "title": "Specialty"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "specialty"
+    ],
+    "title": "DepartmentIn"
+   },
+   "DischargeApproveIn": {
+    "properties": {
+     "approval_note": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 5,
+      "title": "Approval Note"
+     },
+     "acknowledge_open_concerns": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Acknowledge Open Concerns"
+     }
+    },
+    "type": "object",
+    "required": [
+     "approval_note"
+    ],
+    "title": "DischargeApproveIn"
+   },
+   "DischargePrepIn": {
+    "properties": {
+     "checklist": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "type": "object",
+      "title": "Checklist"
+     },
+     "instructions_en": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 6000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instructions En"
+     },
+     "instructions_hi": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 6000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Instructions Hi"
+     },
+     "ready_for_approval": {
+      "type": "boolean",
+      "title": "Ready For Approval",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "checklist"
+    ],
+    "title": "DischargePrepIn"
+   },
+   "EscalateIn": {
+    "properties": {
+     "to_role": {
+      "type": "string",
+      "enum": [
+       "resident",
+       "consultant"
+      ],
+      "title": "To Role"
+     },
+     "reason": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 5,
+      "title": "Reason"
+     },
+     "urgent": {
+      "type": "boolean",
+      "title": "Urgent",
+      "default": true
+     }
+    },
+    "type": "object",
+    "required": [
+     "to_role",
+     "reason"
+    ],
+    "title": "EscalateIn"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HandoverIn": {
+    "properties": {
+     "handover_type": {
+      "type": "string",
+      "enum": [
+       "PACU_TO_WARD",
+       "SHIFT",
+       "CLINICIAN"
+      ],
+      "title": "Handover Type"
+     },
+     "situation": {
+      "type": "string",
+      "minLength": 3,
+      "title": "Situation"
+     },
+     "background": {
+      "type": "string",
+      "minLength": 3,
+      "title": "Background"
+     },
+     "assessment": {
+      "type": "string",
+      "minLength": 3,
+      "title": "Assessment"
+     },
+     "recommendation": {
+      "type": "string",
+      "minLength": 3,
+      "title": "Recommendation"
+     },
+     "sign": {
+      "type": "boolean",
+      "title": "Sign",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "handover_type",
+     "situation",
+     "background",
+     "assessment",
+     "recommendation"
+    ],
+    "title": "HandoverIn"
+   },
+   "ImportIn": {
+    "properties": {
+     "episode": {
+      "type": "integer",
+      "maximum": 2.0,
+      "minimum": 1.0,
+      "title": "Episode"
+     },
+     "idempotency_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Idempotency Key"
+     },
+     "simulate_transient_failures": {
+      "type": "integer",
+      "maximum": 5.0,
+      "minimum": 0.0,
+      "title": "Simulate Transient Failures",
+      "default": 0
+     }
+    },
+    "type": "object",
+    "required": [
+     "episode"
+    ],
+    "title": "ImportIn"
+   },
+   "InvestigationIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 160,
+      "minLength": 2,
+      "title": "Name"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "title": "InvestigationIn"
+   },
+   "InvestigationUpdate": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "resulted",
+       "reviewed"
+      ],
+      "title": "Status"
+     },
+     "result_summary": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Result Summary"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "title": "InvestigationUpdate"
+   },
+   "LangIn": {
+    "properties": {
+     "language": {
+      "type": "string",
+      "enum": [
+       "en",
+       "hi"
+      ],
+      "title": "Language"
+     }
+    },
+    "type": "object",
+    "required": [
+     "language"
+    ],
+    "title": "LangIn"
+   },
+   "LoginIn": {
+    "properties": {
+     "username": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Username"
+     },
+     "password": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "username",
+     "password"
+    ],
+    "title": "LoginIn"
+   },
+   "MilestoneIn": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "title": "Code"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "achieved",
+       "not_applicable"
+      ],
+      "title": "Status"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "status"
+    ],
+    "title": "MilestoneIn"
+   },
+   "NoteIn": {
+    "properties": {
+     "assessment": {
+      "type": "string",
+      "maxLength": 8000,
+      "minLength": 3,
+      "title": "Assessment"
+     },
+     "plan": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 8000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Plan"
+     },
+     "concerns_reviewed": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Concerns Reviewed"
+     },
+     "sign": {
+      "type": "boolean",
+      "title": "Sign",
+      "default": false
+     },
+     "ai_synthesis_viewed": {
+      "type": "boolean",
+      "title": "Ai Synthesis Viewed",
+      "default": false
+     }
+    },
+    "type": "object",
+    "required": [
+     "assessment"
+    ],
+    "title": "NoteIn"
+   },
+   "ObservationIn": {
+    "properties": {
+     "hr": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 260.0,
+        "minimum": 20.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hr"
+     },
+     "sbp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 280.0,
+        "minimum": 30.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sbp"
+     },
+     "dbp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 200.0,
+        "minimum": 10.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Dbp"
+     },
+     "spo2": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 100.0,
+        "minimum": 40.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spo2"
+     },
+     "rr": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 80.0,
+        "minimum": 2.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rr"
+     },
+     "temp": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 43.5,
+        "minimum": 30.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Temp"
+     },
+     "o2_therapy": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "O2 Therapy"
+     },
+     "pain_score": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Score"
+     },
+     "pain_tool": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "NRS",
+         "FLACC",
+         "FACES"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Tool"
+     },
+     "pain_interferes_mobility": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pain Interferes Mobility"
+     },
+     "ponv": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ponv"
+     },
+     "mobility_level": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Mobility Level"
+     },
+     "oral_intake": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Oral Intake"
+     },
+     "sleep_quality": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 3.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Sleep Quality"
+     },
+     "wound_status": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "clean",
+         "ooze",
+         "discharge",
+         "bleeding",
+         "not_assessed"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Status"
+     },
+     "bleeding": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bleeding"
+     },
+     "breathless": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Breathless"
+     },
+     "confusion": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Confusion"
+     },
+     "fever_reported": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Fever Reported"
+     },
+     "wound_pain_increasing": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Wound Pain Increasing"
+     },
+     "chest_pain": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chest Pain"
+     },
+     "calf_pain": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Calf Pain"
+     },
+     "intake_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Intake Ml"
+     },
+     "urine_output_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Urine Output Ml"
+     },
+     "drain_output_ml": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 10000.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Drain Output Ml"
+     },
+     "notes": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Notes"
+     },
+     "milestones_achieved": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Milestones Achieved"
+     }
+    },
+    "type": "object",
+    "title": "ObservationIn"
+   },
+   "OrgUpdate": {
+    "properties": {
+     "escalation_contacts": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/ContactIn"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Escalation Contacts"
+     },
+     "hfr_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 40
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hfr Id"
+     }
+    },
+    "type": "object",
+    "title": "OrgUpdate"
+   },
+   "OutcomeIn": {
+    "properties": {
+     "outcome_type": {
+      "type": "string",
+      "enum": [
+       "complication",
+       "unplanned_icu",
+       "readmission",
+       "reoperation"
+      ],
+      "title": "Outcome Type"
+     },
+     "description": {
+      "type": "string",
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Description"
+     },
+     "occurred_at": {
+      "anyOf": [
+       {
+        "type": "string",
+        "format": "date-time"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Occurred At"
+     }
+    },
+    "type": "object",
+    "required": [
+     "outcome_type",
+     "description"
+    ],
+    "title": "OutcomeIn"
+   },
+   "PathwayProposal": {
+    "properties": {
+     "base_pathway_id": {
+      "type": "string",
+      "title": "Base Pathway Id"
+     },
+     "definition": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Definition"
+     },
+     "change_note": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 10,
+      "title": "Change Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "base_pathway_id",
+     "definition",
+     "change_note"
+    ],
+    "title": "PathwayProposal"
+   },
+   "ResetIn": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     },
+     "new_password": {
+      "type": "string",
+      "title": "New Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token",
+     "new_password"
+    ],
+    "title": "ResetIn"
+   },
+   "ResetRequestIn": {
+    "properties": {
+     "username": {
+      "type": "string",
+      "title": "Username"
+     }
+    },
+    "type": "object",
+    "required": [
+     "username"
+    ],
+    "title": "ResetRequestIn"
+   },
+   "RightsIn": {
+    "properties": {
+     "request_type": {
+      "type": "string",
+      "enum": [
+       "access",
+       "correction",
+       "erasure",
+       "grievance",
+       "nomination"
+      ],
+      "title": "Request Type"
+     },
+     "details": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 5,
+      "title": "Details"
+     }
+    },
+    "type": "object",
+    "required": [
+     "request_type",
+     "details"
+    ],
+    "title": "RightsIn"
+   },
+   "RightsUpdate": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "in_review",
+       "completed",
+       "rejected"
+      ],
+      "title": "Status"
+     },
+     "response": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 5,
+      "title": "Response"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "response"
+    ],
+    "title": "RightsUpdate"
+   },
+   "RuleSetProposal": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 3,
+      "title": "Code"
+     },
+     "population": {
+      "type": "string",
+      "enum": [
+       "adult",
+       "paediatric"
+      ],
+      "title": "Population"
+     },
+     "rules": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Rules"
+     },
+     "change_note": {
+      "type": "string",
+      "maxLength": 4000,
+      "minLength": 10,
+      "title": "Change Note"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "population",
+     "rules",
+     "change_note"
+    ],
+    "title": "RuleSetProposal"
+   },
+   "TaskUpdateIn": {
+    "properties": {
+     "note": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 2000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Note"
+     }
+    },
+    "type": "object",
+    "title": "TaskUpdateIn"
+   },
+   "TenantIn": {
+    "properties": {
+     "code": {
+      "type": "string",
+      "maxLength": 40,
+      "minLength": 3,
+      "pattern": "^[A-Z0-9-]+$",
+      "title": "Code"
+     },
+     "name": {
+      "type": "string",
+      "maxLength": 200,
+      "minLength": 3,
+      "title": "Name"
+     },
+     "city": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "City"
+     },
+     "state": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "State"
+     },
+     "facility_type": {
+      "type": "string",
+      "title": "Facility Type",
+      "default": "Tertiary teaching hospital"
+     },
+     "admin_username": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 3,
+      "pattern": "^[a-z0-9._-]+$",
+      "title": "Admin Username"
+     },
+     "admin_display_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Admin Display Name"
+     },
+     "admin_temporary_password": {
+      "type": "string",
+      "title": "Admin Temporary Password"
+     }
+    },
+    "type": "object",
+    "required": [
+     "code",
+     "name",
+     "admin_username",
+     "admin_display_name",
+     "admin_temporary_password"
+    ],
+    "title": "TenantIn"
+   },
+   "TransferIn": {
+    "properties": {
+     "to_setting": {
+      "type": "string",
+      "const": "WARD",
+      "title": "To Setting"
+     },
+     "ward_id": {
+      "type": "string",
+      "title": "Ward Id"
+     },
+     "handover_id": {
+      "type": "string",
+      "title": "Handover Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "to_setting",
+     "ward_id",
+     "handover_id"
+    ],
+    "title": "TransferIn"
+   },
+   "UserIn": {
+    "properties": {
+     "username": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 3,
+      "pattern": "^[a-z0-9._-]+$",
+      "title": "Username"
+     },
+     "display_name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Display Name"
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "nurse",
+       "resident",
+       "consultant",
+       "caregiver",
+       "hospital_admin",
+       "quality_officer",
+       "patient"
+      ],
+      "title": "Role"
+     },
+     "temporary_password": {
+      "type": "string",
+      "title": "Temporary Password"
+     },
+     "ward_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Ward Ids"
+     },
+     "governance_lead": {
+      "type": "boolean",
+      "title": "Governance Lead",
+      "default": false
+     },
+     "hpr_id": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 40
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hpr Id"
+     },
+     "patient_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Patient Id"
+     },
+     "tenant_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tenant Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "username",
+     "display_name",
+     "role",
+     "temporary_password"
+    ],
+    "title": "UserIn"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   },
+   "VerifyIn": {
+    "properties": {
+     "method": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 5,
+      "title": "Method"
+     }
+    },
+    "type": "object",
+    "required": [
+     "method"
+    ],
+    "title": "VerifyIn"
+   },
+   "WardIn": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "maxLength": 120,
+      "minLength": 2,
+      "title": "Name"
+     },
+     "care_setting": {
+      "type": "string",
+      "enum": [
+       "PACU",
+       "WARD",
+       "DAYCARE"
+      ],
+      "title": "Care Setting"
+     },
+     "beds": {
+      "type": "integer",
+      "maximum": 200.0,
+      "minimum": 1.0,
+      "title": "Beds"
+     },
+     "department_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Department Id"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "care_setting",
+     "beds"
+    ],
+    "title": "WardIn"
+   },
+   "WardsIn": {
+    "properties": {
+     "ward_ids": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Ward Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ward_ids"
+    ],
+    "title": "WardsIn"
+   },
+   "WithdrawIn": {
+    "properties": {
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 1000
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Reason"
+     }
+    },
+    "type": "object",
+    "title": "WithdrawIn"
+   }
+  }
+ }
+}

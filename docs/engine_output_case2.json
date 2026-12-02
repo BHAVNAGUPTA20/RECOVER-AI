@@ -1,0 +1,513 @@
+{
+  "generated_at": "2026-12-02T15:02:30.050884",
+  "pod": 3,
+  "care_setting": "WARD",
+  "population": "adult",
+  "rulesets_applied": [
+    "ADULT-REVIEW v1"
+  ],
+  "flags": [
+    {
+      "id": "SO-TEMP-HIGH:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "single_observation",
+      "kind": "review_prompt",
+      "title": "Temperature at or above configured threshold",
+      "rule_id": "SO-TEMP-HIGH",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Configured rule SO-TEMP-HIGH (ADULT-REVIEW v1): Temperature >= 38 °C. Recorded value 38.2 °C.",
+      "recommended_workflow": "Bring to the attention of the responsible nurse and resident for clinical review in line with the local escalation policy. Verify the measurement if clinically appropriate. Diagnosis and management decisions rest with the responsible clinician.",
+      "parameter": "temp",
+      "latest": {
+        "value": 38.2,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 37.9,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": null,
+      "change": null,
+      "interval_hours": null,
+      "direction": null,
+      "consistent_direction": null,
+      "supporting": [],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": true
+    },
+    {
+      "id": "TR-HR-RISE:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "trend",
+      "kind": "review_prompt",
+      "title": "Heart rate rising across recorded observations",
+      "rule_id": "TR-HR-RISE",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Configured rule TR-HR-RISE (ADULT-REVIEW v1): Heart rate change of 20 bpm or more within 72 h. Recorded 88 bpm → 112 bpm over 59.0 h with a consistent direction across 5 observations.",
+      "recommended_workflow": "Review the trajectory at the bedside with the responsible team in line with the local escalation policy. The engine describes the direction of change only; it does not diagnose its cause.",
+      "parameter": "hr",
+      "latest": {
+        "value": 112.0,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 104.0,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": {
+        "value": 88.0,
+        "at": "2026-11-30T02:30:00",
+        "source": "nurse"
+      },
+      "change": 24.0,
+      "interval_hours": 59.0,
+      "direction": "rising",
+      "consistent_direction": true,
+      "supporting": [
+        {
+          "value": 88.0,
+          "at": "2026-11-30T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 90.0,
+          "at": "2026-11-30T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 98.0,
+          "at": "2026-12-01T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 104.0,
+          "at": "2026-12-01T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 112.0,
+          "at": "2026-12-02T13:32:00",
+          "source": "nurse"
+        }
+      ],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    },
+    {
+      "id": "TR-TEMP-RISE:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "trend",
+      "kind": "review_prompt",
+      "title": "Temperature rising across recorded observations",
+      "rule_id": "TR-TEMP-RISE",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Configured rule TR-TEMP-RISE (ADULT-REVIEW v1): Temperature change of 1 °C or more within 72 h. Recorded 37.1 °C → 38.2 °C over 59.0 h with a consistent direction across 5 observations.",
+      "recommended_workflow": "Review the trajectory at the bedside with the responsible team in line with the local escalation policy. The engine describes the direction of change only; it does not diagnose its cause.",
+      "parameter": "temp",
+      "latest": {
+        "value": 38.2,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 37.9,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": {
+        "value": 37.1,
+        "at": "2026-11-30T02:30:00",
+        "source": "nurse"
+      },
+      "change": 1.1,
+      "interval_hours": 59.0,
+      "direction": "rising",
+      "consistent_direction": true,
+      "supporting": [
+        {
+          "value": 37.1,
+          "at": "2026-11-30T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 37.2,
+          "at": "2026-11-30T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 37.6,
+          "at": "2026-12-01T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 37.9,
+          "at": "2026-12-01T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 38.2,
+          "at": "2026-12-02T13:32:00",
+          "source": "nurse"
+        }
+      ],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    },
+    {
+      "id": "TR-SPO2-FALL:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "trend",
+      "kind": "review_prompt",
+      "title": "SpO₂ falling across recorded observations",
+      "rule_id": "TR-SPO2-FALL",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Configured rule TR-SPO2-FALL (ADULT-REVIEW v1): SpO₂ change of 3 % or more within 72 h. Recorded 97 % → 94 % over 59.0 h with a consistent direction across 5 observations.",
+      "recommended_workflow": "Review the trajectory at the bedside with the responsible team in line with the local escalation policy. The engine describes the direction of change only; it does not diagnose its cause.",
+      "parameter": "spo2",
+      "latest": {
+        "value": 94.0,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 95.0,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": {
+        "value": 97.0,
+        "at": "2026-11-30T02:30:00",
+        "source": "nurse"
+      },
+      "change": -3.0,
+      "interval_hours": 59.0,
+      "direction": "falling",
+      "consistent_direction": true,
+      "supporting": [
+        {
+          "value": 97.0,
+          "at": "2026-11-30T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 97.0,
+          "at": "2026-11-30T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 96.0,
+          "at": "2026-12-01T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 95.0,
+          "at": "2026-12-01T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 94.0,
+          "at": "2026-12-02T13:32:00",
+          "source": "nurse"
+        }
+      ],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    },
+    {
+      "id": "TR-RR-RISE:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "trend",
+      "kind": "review_prompt",
+      "title": "Respiratory rate rising across recorded observations",
+      "rule_id": "TR-RR-RISE",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Configured rule TR-RR-RISE (ADULT-REVIEW v1): Respiratory rate change of 6 /min or more within 72 h. Recorded 16 /min → 22 /min over 59.0 h with a consistent direction across 5 observations.",
+      "recommended_workflow": "Review the trajectory at the bedside with the responsible team in line with the local escalation policy. The engine describes the direction of change only; it does not diagnose its cause.",
+      "parameter": "rr",
+      "latest": {
+        "value": 22.0,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 20.0,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": {
+        "value": 16.0,
+        "at": "2026-11-30T02:30:00",
+        "source": "nurse"
+      },
+      "change": 6.0,
+      "interval_hours": 59.0,
+      "direction": "rising",
+      "consistent_direction": true,
+      "supporting": [
+        {
+          "value": 16.0,
+          "at": "2026-11-30T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 17.0,
+          "at": "2026-11-30T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 19.0,
+          "at": "2026-12-01T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 20.0,
+          "at": "2026-12-01T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 22.0,
+          "at": "2026-12-02T13:32:00",
+          "source": "nurse"
+        }
+      ],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    },
+    {
+      "id": "TR-PAIN-RISE:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "trend",
+      "kind": "review_prompt",
+      "title": "Pain score rising across recorded observations",
+      "rule_id": "TR-PAIN-RISE",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Configured rule TR-PAIN-RISE (ADULT-REVIEW v1): Pain score change of 3 /10 or more within 72 h. Recorded 3 /10 → 7 /10 over 59.0 h with a consistent direction across 5 observations.",
+      "recommended_workflow": "Review the trajectory at the bedside with the responsible team in line with the local escalation policy. The engine describes the direction of change only; it does not diagnose its cause.",
+      "parameter": "pain_score",
+      "latest": {
+        "value": 7,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 6,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": {
+        "value": 3,
+        "at": "2026-11-30T02:30:00",
+        "source": "nurse"
+      },
+      "change": 4,
+      "interval_hours": 59.0,
+      "direction": "rising",
+      "consistent_direction": true,
+      "supporting": [
+        {
+          "value": 3,
+          "at": "2026-11-30T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 3,
+          "at": "2026-11-30T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 5,
+          "at": "2026-12-01T02:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 6,
+          "at": "2026-12-01T10:30:00",
+          "source": "nurse"
+        },
+        {
+          "value": 7,
+          "at": "2026-12-02T13:32:00",
+          "source": "nurse"
+        }
+      ],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    },
+    {
+      "id": "FN-INTAKE-LOW:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "functional",
+      "kind": "review_prompt",
+      "title": "Oral intake inadequate in consecutive assessments",
+      "rule_id": "FN-INTAKE-LOW",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Oral intake recorded as 'sips only' or less in the last 2 assessments.",
+      "recommended_workflow": "Discuss functional recovery at the next clinical review (e.g. whether the current plan supports mobilisation and intake). Any change to the plan is a clinical decision.",
+      "parameter": "oral_intake",
+      "latest": {
+        "value": 1,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": {
+        "value": 1,
+        "at": "2026-12-01T10:30:00",
+        "source": "nurse"
+      },
+      "baseline": null,
+      "change": null,
+      "interval_hours": null,
+      "direction": null,
+      "consistent_direction": null,
+      "supporting": [
+        {
+          "value": 1,
+          "at": "2026-12-01T10:30:00",
+          "source": "nurse",
+          "text": "Sips only"
+        },
+        {
+          "value": 1,
+          "at": "2026-12-02T13:32:00",
+          "source": "nurse",
+          "text": "Sips only"
+        }
+      ],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    },
+    {
+      "id": "FN-PAIN-LIMITS:d671a8afe4b0458ab420bf2323d64ac3",
+      "module": "functional",
+      "kind": "review_prompt",
+      "title": "Pain reported as limiting mobilisation",
+      "rule_id": "FN-PAIN-LIMITS",
+      "ruleset": "ADULT-REVIEW v1",
+      "rationale": "Most recent assessment records that pain is interfering with mobilisation.",
+      "recommended_workflow": "Discuss functional recovery at the next clinical review (e.g. whether the current plan supports mobilisation and intake). Any change to the plan is a clinical decision.",
+      "parameter": "pain_score",
+      "latest": {
+        "value": 7,
+        "at": "2026-12-02T13:32:00",
+        "source": "nurse"
+      },
+      "previous": null,
+      "baseline": null,
+      "change": null,
+      "interval_hours": null,
+      "direction": null,
+      "consistent_direction": null,
+      "supporting": [],
+      "missing_information": [],
+      "route_to": [
+        "nurse",
+        "resident"
+      ],
+      "urgent_routing": false
+    }
+  ],
+  "milestones": [
+    {
+      "code": "ORAL_FLUIDS",
+      "label": "Tolerating oral fluids",
+      "label_hi": "तरल पदार्थ ले पा रहे हैं",
+      "category": "nutrition",
+      "expected_by_pod": 1,
+      "status": "achieved",
+      "achieved_at": "2026-11-30T02:30:00",
+      "evidence": "Observation recorded by nurse"
+    },
+    {
+      "code": "SIT_OUT",
+      "label": "Sitting out of bed",
+      "label_hi": "बिस्तर से उठकर बैठना",
+      "category": "mobility",
+      "expected_by_pod": 1,
+      "status": "achieved",
+      "achieved_at": "2026-11-30T02:30:00",
+      "evidence": "Observation recorded by nurse"
+    },
+    {
+      "code": "WALK_ASSIST",
+      "label": "Walking with assistance",
+      "label_hi": "सहायता से चलना",
+      "category": "mobility",
+      "expected_by_pod": 2,
+      "status": "achieved",
+      "achieved_at": "2026-11-30T02:30:00",
+      "evidence": "Observation recorded by nurse"
+    },
+    {
+      "code": "DIET",
+      "label": "Tolerating light diet",
+      "label_hi": "हल्का भोजन ले पा रहे हैं",
+      "category": "nutrition",
+      "expected_by_pod": 3,
+      "status": "due_today",
+      "achieved_at": null,
+      "evidence": null
+    },
+    {
+      "code": "ORAL_ANALGESIA",
+      "label": "Pain controlled on oral analgesia",
+      "label_hi": "मुँह से ली जाने वाली दर्द-निवारक दवा से दर्द नियंत्रित",
+      "category": "pain",
+      "expected_by_pod": 3,
+      "status": "due_today",
+      "achieved_at": null,
+      "evidence": null
+    },
+    {
+      "code": "INDEPENDENT",
+      "label": "Mobilising independently",
+      "label_hi": "स्वयं चलना",
+      "category": "mobility",
+      "expected_by_pod": 4,
+      "status": "upcoming",
+      "achieved_at": null,
+      "evidence": null
+    }
+  ],
+  "next_due_at": "2026-12-02T17:32:00",
+  "overdue_minutes": null,
+  "interval_min": 240,
+  "priority_tier": 2,
+  "priority_reason": "Physiological / symptom review prompt",
+  "notices": [
+    "Rule set ADULT-REVIEW v1 is approved for SYNTHETIC DEMONSTRATION only; thresholds are illustrative and not clinically validated."
+  ],
+  "disclaimer": "Review prompts support, and never replace, clinical judgement and local escalation policy. The absence of a prompt does not establish that a patient is safe.",
+  "counts": {
+    "review_prompts": 8,
+    "data_gaps": 0,
+    "information": 0,
+    "milestones_achieved": 3,
+    "milestones_total": 6,
+    "milestones_behind": 0
+  }
+}

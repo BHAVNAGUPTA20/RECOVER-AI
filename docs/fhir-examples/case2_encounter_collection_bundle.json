@@ -1,0 +1,2308 @@
+{
+  "resourceType": "Bundle",
+  "id": "0d9de5eef0eb48338f17e6e298041472",
+  "type": "collection",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://recover.ai/fhir/tags",
+        "code": "synthetic"
+      }
+    ]
+  },
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7906d066-b38d-593d-96d4-e469b400c381",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "27a98ffd7b4b444d982d6cfb80ea42b5",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://recover.ai/fhir/tags",
+              "code": "synthetic",
+              "display": "synthetic data"
+            }
+          ]
+        },
+        "identifier": [
+          {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            },
+            "system": "https://recover.ai/DEMO-NORTHFIELD/mrn",
+            "value": "RA-1002"
+          }
+        ],
+        "name": [
+          {
+            "text": "Synthetic Patient — Harish P."
+          }
+        ],
+        "gender": "male",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ddfea05e-a212-5bc4-bc97-5566b618f473",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "7b32579e136c419a8ca7460468dcb9ae",
+        "name": "Northfield Institute of Surgical Sciences (FICTIONAL DEMO)",
+        "identifier": [
+          {
+            "system": "https://recover.ai/tenant",
+            "value": "DEMO-NORTHFIELD"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:457d2295-43b9-57f4-8b39-b140f44a2c64",
+      "resource": {
+        "resourceType": "Encounter",
+        "id": "50a46dc0246e44a1a62ce9788573db67",
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "period": {
+          "start": "2026-11-29T03:30:00Z"
+        },
+        "serviceProvider": {
+          "reference": "Organization/7b32579e136c419a8ca7460468dcb9ae"
+        },
+        "location": [
+          {
+            "location": {
+              "display": "Surgical Ward A"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5519c70f-c7bf-5b65-a1f8-0f981404000c",
+      "resource": {
+        "resourceType": "Procedure",
+        "id": "proc-50a46dc0246e44a1a62ce9788573db67",
+        "status": "completed",
+        "code": {
+          "text": "Open right hemicolectomy"
+        },
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "performedDateTime": "2026-11-29T03:30:00Z",
+        "note": [
+          {
+            "text": "Anaesthesia: General anaesthesia + thoracic epidural"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1d21ea13-87ce-55f5-bb99-ed0d9c335aeb",
+      "resource": {
+        "resourceType": "CarePlan",
+        "id": "cp-50a46dc0246e44a1a62ce9788573db67",
+        "status": "active",
+        "intent": "plan",
+        "title": "Major abdominal surgery recovery",
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "description": "Recovery pathway GEN-ABD-MAJOR (governance status: active)",
+        "activity": [
+          {
+            "detail": {
+              "status": "not-started",
+              "description": "Tolerating oral fluids"
+            }
+          },
+          {
+            "detail": {
+              "status": "not-started",
+              "description": "Sitting out of bed"
+            }
+          },
+          {
+            "detail": {
+              "status": "not-started",
+              "description": "Walking with assistance"
+            }
+          },
+          {
+            "detail": {
+              "status": "not-started",
+              "description": "Tolerating light diet"
+            }
+          },
+          {
+            "detail": {
+              "status": "not-started",
+              "description": "Pain controlled on oral analgesia"
+            }
+          },
+          {
+            "detail": {
+              "status": "not-started",
+              "description": "Mobilising independently"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8db746d8-ecbc-510b-a319-4cd11360016b",
+      "resource": {
+        "resourceType": "CareTeam",
+        "id": "ct-50a46dc0246e44a1a62ce9788573db67",
+        "status": "active",
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "participant": [
+          {
+            "role": [
+              {
+                "text": "nurse"
+              }
+            ],
+            "member": {
+              "reference": "Practitioner/5ac1425088f54ece9d4cf915729270e0"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "resident"
+              }
+            ],
+            "member": {
+              "reference": "Practitioner/a7c9ad84bd164d17bf4b0a132b8e0e22"
+            }
+          },
+          {
+            "role": [
+              {
+                "text": "consultant"
+              }
+            ],
+            "member": {
+              "reference": "Practitioner/15922d8fcd0c43c18ea771c16bcf40ca"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:988aa0dd-b12d-5802-8483-0a3a92a7d123",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "5ac1425088f54ece9d4cf915729270e0",
+        "name": [
+          {
+            "text": "Sr. Asha Rawat (fictional)"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://recover.ai/staff",
+            "value": "nurse.asha"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:658e3065-4f35-5a81-8790-34a86b33d8ca",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "a7c9ad84bd164d17bf4b0a132b8e0e22",
+        "name": [
+          {
+            "text": "Dr Rohan Mehta (fictional)"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://recover.ai/staff",
+            "value": "resident.rohan"
+          },
+          {
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "DEMO-HPR-71-1001"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8f20a9dc-a484-524d-ba2c-49efc6517f55",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "15922d8fcd0c43c18ea771c16bcf40ca",
+        "name": [
+          {
+            "text": "Dr Meera Sharma (fictional)"
+          }
+        ],
+        "identifier": [
+          {
+            "system": "https://recover.ai/staff",
+            "value": "consultant.meera"
+          },
+          {
+            "system": "https://doctor.ndhm.gov.in",
+            "value": "DEMO-HPR-71-2001"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:bd35b6fe-ab8e-553f-8e31-c402ede64000",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-hr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "valueQuantity": {
+          "value": 88.0,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d9300833-229d-5ba3-8833-3c46871d1628",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-rr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "valueQuantity": {
+          "value": 16.0,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9374577f-da1f-5a36-8ecc-170fa661e5d5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Oxygen saturation in Arterial blood by Pulse oximetry"
+        },
+        "valueQuantity": {
+          "value": 97.0,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3db1df82-368f-5cb0-b0a4-3ed5d5375432",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-temp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "valueQuantity": {
+          "value": 37.1,
+          "unit": "°C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:39d89cdf-4bd5-59d9-9005-bcf5e36a8942",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-pain-score",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72514-3",
+              "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+            }
+          ],
+          "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+        },
+        "valueQuantity": {
+          "value": 3,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "{score}"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a06c4030-31a0-5681-b9bb-25470f37a399",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-bp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 126.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 74.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c7662b15-f846-538b-af48-becf6fadf92b",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-fn0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "text": "Mobility level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 2
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ee7aafe3-dee6-58d3-8eca-f0abb92ffe39",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-fn1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "text": "Oral intake level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 2
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:ed5f0cfd-a4a3-52e3-83ac-539f01c311aa",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "dee801d3695c4643a6fdbfb3bcd7d225-fn2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T02:30:00Z",
+        "code": {
+          "text": "PONV level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 0
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:68c26bfa-2b36-5db4-af2a-9b2d500d9870",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-hr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "valueQuantity": {
+          "value": 90.0,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:9a0d3b5f-f39d-5f13-9f41-7c0b65ee4546",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-rr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "valueQuantity": {
+          "value": 17.0,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e6bd179a-35ab-5c5a-b15b-299fb1980ab1",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Oxygen saturation in Arterial blood by Pulse oximetry"
+        },
+        "valueQuantity": {
+          "value": 97.0,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c8776863-e764-5d6c-bc6b-d8c9034b9f8b",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-temp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "valueQuantity": {
+          "value": 37.2,
+          "unit": "°C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:faa6c445-a322-56dd-99bd-5c2594796c31",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-pain-score",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72514-3",
+              "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+            }
+          ],
+          "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+        },
+        "valueQuantity": {
+          "value": 3,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "{score}"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2c8ca355-0085-590d-99f7-d552f63fbb8c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-bp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 124.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 72.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:8bab4f8b-d777-5c7b-a473-eb54750dcf39",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-fn0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "text": "Mobility level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 2
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0eaf5456-cf90-576a-b4e4-749171955764",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-fn1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "text": "Oral intake level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 2
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:5b5964e3-f2ff-5960-a892-badfdb2eab07",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0ae1091d6b1f45eda2a39a72f5eb1faa-fn2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-11-30T10:30:00Z",
+        "code": {
+          "text": "PONV level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 0
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:49602ffb-7277-5352-b032-52ad963a4bf4",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-hr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "valueQuantity": {
+          "value": 98.0,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3e252d01-83d1-5e8f-91a3-7e2752d092e3",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-rr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "valueQuantity": {
+          "value": 19.0,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:71c69542-b7a3-561f-b03b-f41baa893727",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Oxygen saturation in Arterial blood by Pulse oximetry"
+        },
+        "valueQuantity": {
+          "value": 96.0,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:388d4f72-ac84-54c3-bd8b-d13062fe9792",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-temp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "valueQuantity": {
+          "value": 37.6,
+          "unit": "°C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3bf0268d-6895-58f9-a4c5-8973ae46fed2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-pain-score",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72514-3",
+              "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+            }
+          ],
+          "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+        },
+        "valueQuantity": {
+          "value": 5,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "{score}"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2b0b98ce-cea1-5d71-b381-a49db414b5c5",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-bp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 118.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 70.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:09295550-325f-59d3-910c-caf5adaf9035",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-fn0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "text": "Mobility level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 2
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c3c8616a-c3cd-5d85-a951-0be0549f5bb2",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-fn1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "text": "Oral intake level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 2
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6bfcc228-f18f-5e21-8c89-52556ae1e14c",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "0f82695a145a48ae91b74cf2f591f262-fn2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T02:30:00Z",
+        "code": {
+          "text": "PONV level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:62845557-e5c3-5f0b-ad2d-abbd729f42fd",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-hr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "valueQuantity": {
+          "value": 104.0,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:6e400b9b-be8c-5df7-b252-d0894fca385a",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-rr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "valueQuantity": {
+          "value": 20.0,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:1965684c-0499-5e96-a7d1-18f75e898827",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Oxygen saturation in Arterial blood by Pulse oximetry"
+        },
+        "valueQuantity": {
+          "value": 95.0,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cd4396e9-ed6c-55ff-a632-bd8c8b6eccff",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-temp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "valueQuantity": {
+          "value": 37.9,
+          "unit": "°C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:74137e59-dfaf-571e-ae1c-7a45b1675e92",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-pain-score",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72514-3",
+              "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+            }
+          ],
+          "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+        },
+        "valueQuantity": {
+          "value": 6,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "{score}"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:188481b6-f5db-5f77-a111-1b82422f7166",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-bp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 114.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 68.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:da7c8570-497a-584a-8b68-c6de091080cb",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-fn0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "text": "Mobility level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:7d77a147-8d3b-5153-8e6c-252c0f83ebd0",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-fn1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "text": "Oral intake level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b9f73a16-5fa5-529f-aafe-dc75224f7342",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "9c1186767d4f47ee88d3a7ff0f63e65f-fn2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-01T10:30:00Z",
+        "code": {
+          "text": "PONV level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:cbc0c978-c33d-568a-8cd1-e6524b1abfb0",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-hr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "valueQuantity": {
+          "value": 112.0,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:c82ef8c7-a605-50a7-9984-dcef3124d83b",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-rr",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "9279-1",
+              "display": "Respiratory rate"
+            }
+          ],
+          "text": "Respiratory rate"
+        },
+        "valueQuantity": {
+          "value": 22.0,
+          "unit": "breaths/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:23685ed8-6b8a-5e91-bf17-ba700ff7a17e",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-spo2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "59408-5",
+              "display": "Oxygen saturation in Arterial blood by Pulse oximetry"
+            }
+          ],
+          "text": "Oxygen saturation in Arterial blood by Pulse oximetry"
+        },
+        "valueQuantity": {
+          "value": 94.0,
+          "unit": "%",
+          "system": "http://unitsofmeasure.org",
+          "code": "%"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:27d12c29-4a6a-50dd-a1a0-3c1dee8ed2a7",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-temp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8310-5",
+              "display": "Body temperature"
+            }
+          ],
+          "text": "Body temperature"
+        },
+        "valueQuantity": {
+          "value": 38.2,
+          "unit": "°C",
+          "system": "http://unitsofmeasure.org",
+          "code": "Cel"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:2929370f-37c9-57dd-8dd3-97e02b8f7739",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-pain-score",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "72514-3",
+              "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+            }
+          ],
+          "text": "Pain severity - 0-10 verbal numeric rating [Score] - Reported"
+        },
+        "valueQuantity": {
+          "value": 7,
+          "unit": "score",
+          "system": "http://unitsofmeasure.org",
+          "code": "{score}"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:676ec55f-f240-5249-a3eb-9fdf21daf36d",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-bp",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel with all children optional"
+            }
+          ],
+          "text": "Blood pressure"
+        },
+        "component": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 108.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 66.0,
+              "unit": "mmHg",
+              "system": "http://unitsofmeasure.org",
+              "code": "mm[Hg]"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f63e6ec7-48f2-5a41-a665-3b7ad593e907",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-fn0",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "text": "Mobility level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:0a33a5a1-5a96-54ed-99ec-26cc0f0906b6",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-fn1",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "text": "Oral intake level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:43d9e704-165e-5e84-81dc-e41ed8af2a1f",
+      "resource": {
+        "resourceType": "Observation",
+        "id": "d671a8afe4b0458ab420bf2323d64ac3-fn2",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "survey",
+                "display": "Survey"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/27a98ffd7b4b444d982d6cfb80ea42b5"
+        },
+        "encounter": {
+          "reference": "Encounter/50a46dc0246e44a1a62ce9788573db67"
+        },
+        "effectiveDateTime": "2026-12-02T13:32:00Z",
+        "code": {
+          "text": "PONV level (RECOVER AI ordinal 0–3)"
+        },
+        "valueInteger": 1
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:640a0f0e-1a0b-5733-b0b2-20374264e357",
+      "resource": {
+        "resourceType": "Provenance",
+        "id": "93def0a5473e4a87867ee7665f80f73f",
+        "target": [
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-hr"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-rr"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-spo2"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-temp"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-pain-score"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-bp"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-fn0"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-fn1"
+          },
+          {
+            "reference": "Observation/dee801d3695c4643a6fdbfb3bcd7d225-fn2"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-hr"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-rr"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-spo2"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-temp"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-pain-score"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-bp"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-fn0"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-fn1"
+          },
+          {
+            "reference": "Observation/0ae1091d6b1f45eda2a39a72f5eb1faa-fn2"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-hr"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-rr"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-spo2"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-temp"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-pain-score"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-bp"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-fn0"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-fn1"
+          },
+          {
+            "reference": "Observation/0f82695a145a48ae91b74cf2f591f262-fn2"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-hr"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-rr"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-spo2"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-temp"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-pain-score"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-bp"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-fn0"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-fn1"
+          },
+          {
+            "reference": "Observation/9c1186767d4f47ee88d3a7ff0f63e65f-fn2"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-hr"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-rr"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-spo2"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-temp"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-pain-score"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-bp"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-fn0"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-fn1"
+          },
+          {
+            "reference": "Observation/d671a8afe4b0458ab420bf2323d64ac3-fn2"
+          }
+        ],
+        "recorded": "2026-11-29T03:30:00Z",
+        "activity": {
+          "text": "Exported from RECOVER AI"
+        },
+        "agent": [
+          {
+            "who": {
+              "display": "RECOVER AI"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
